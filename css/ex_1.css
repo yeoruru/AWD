@@ -1,0 +1,66 @@
+@charset "utf-8";
+
+/* Reset */
+* {margin: 0;padding: 0;}
+html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, font, img, ins, kbd, q, s, samp, small, strike, strong, sub, sup, tt, var, b, u, i, center, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, tbody, tfoot, thead, tr, th, td{margin:0;padding:0;}
+a {color: inherit; text-decoration: inherit;}
+li {list-style: none;}
+address, em, i {font-style: normal;}
+button {background: none; border: none;}
+img {vertical-align: middle;}
+
+/* LayOut */
+body {font-family: 'MonumentGrotesk', sans-serif; font-size: 0.85vw; font-weight: 400}
+.wrap {margin: 0 auto; position: relative; overflow: hidden; background: #d0bc9d}
+
+/* section */
+section {padding: 50px 0}
+section .inner {width: 80%; margin:  0 auto;}
+
+/* visual */
+.visual {position: relative; padding: 0; overflow: hidden}
+.visual img {width: 100%}
+.visual h1 {font-size: 9vw;  font-weight: 400; color: #fff; position: absolute; width: 100%; left: 0; top: 22%;text-align: center; opacity: 0;}
+/* 스크립트 1,2,3번 작성 */
+
+/* infoProject */
+.infoProject .inner {display: flex; justify-content: space-between; flex-wrap: wrap}
+.infoProject .inner .imgBox {width: 70%}
+.infoProject .inner .imgBox img {width: 100%}
+.infoProject .inner .textBox {width: 25%}
+.infoProject .inner .textBox span {line-height: 1.6; color: #fff; display: block;}
+.infoProject .inner .textBox .title {color: #850018;font-weight: 500}
+.infoProject .inner .textBox .text {margin-bottom: 30px}
+
+/* concept */
+.concept { padding-bottom: 100px}
+.concept ul {display: flex; justify-content: space-between; flex-wrap: wrap;}
+.concept ul li {width: 28%; margin-top: 200px}
+.concept ul li:nth-child(2n) {margin-top: 0}
+.concept ul li img {width: 100%}
+.concept ul.size {margin-top: 150px}
+.concept ul.size li:nth-child(1) {width: 32%; margin-left: 20%}
+.concept ul.size li:nth-child(2) {width: 40%; margin-top: -50px}
+.concept ul.size li:nth-child(3) {width: 65%; margin-left: 10%}
+.concept .textBox { position: relative; padding-top: 10%;}
+.concept .textBox .title {font-size: 8vw; -webkit-text-stroke: 2px #850018; color: transparent; position: absolute; left: 10%; top: -30%;}
+.concept .textBox span {line-height: 1.6; color: #fff; display: block; font-size: 1.5vw}
+.concept .textBox.size .title {font-size: 4.5vw; line-height: 1; left: 0;}
+.concept .textBox.size .title b {font-weight: 400; color: #fff;-webkit-text-stroke: 0; display: block}
+
+/* 스크립트 3,4번 작성 후 .active 가 붙었는지 확인 후 css 작성 */
+
+/* imgBox 애니  */
+.imgBox {position: relative; overflow: hidden;transition: all 0.4s}
+/* 빨간 BG */
+.imgBox:before {content: ''; width: 100%; height: 100%; background: #850018; position: absolute; left: 0; top: 0;transition: all 0.8s;transition-delay: 0.4s; z-index: 2}
+/* 배경색 BG - 빨간BG 위로 덮어줘서 빨간BG가 위로 스윽 생기는 효과 */
+.imgBox:after {content: ''; width: 100%; height: 100%; background: #d0bc9d; position: absolute; left: 0; top: 0;transition: all 0.8s;  z-index: 3}
+.imgBox img {transform: scale(1.5);transition: transform 0.4s;transition-delay: 0.4s}
+.imgBox.active:before {height: 0%;}
+.imgBox.active:after {height: 0%;}
+.imgBox.active img {transform: scale(1); opacity: 1}
+
+/* textBox 애니  */
+.textBox span {margin: 30px 0;transition: all 0.8s; opacity: 0}
+.textBox.active span {margin:0; opacity: 1}

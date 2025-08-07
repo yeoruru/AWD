@@ -1,0 +1,72 @@
+@charset "utf-8";
+
+/* Reset */
+* {margin: 0;padding: 0;}
+html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, font, img, ins, kbd, q, s, samp, small, strike, strong, sub, sup, tt, var, b, u, i, center, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, tbody, tfoot, thead, tr, th, td{margin:0;padding:0;}
+a {color: inherit; text-decoration: inherit;}
+li {list-style: none;}
+address, em, i {font-style: normal;}
+button {background: none; border: none;}
+img {vertical-align: middle;}
+
+/* LayOut */
+body {font-family: 'MonumentGrotesk', sans-serif; font-size: 0.85vw; font-weight: 400; line-height: 1.6}
+.wrap {margin: 0 auto; position: relative; overflow: hidden; background: #d14244;}
+
+/* section */
+section {padding: 50px 0}
+section .inner {width: 80%; margin:  0 auto;}
+
+/* visual */
+.visual {position: relative; padding: 150px 0 0; overflow: hidden}
+.visual .inner {width: 80%; margin-left:18%; display: flex; justify-content: space-between}
+.visual .textBox {width: 55%}
+.visual .textBox span {color: #fff; display: block;margin: 30px 0;transition: all 1s; opacity: 0}
+.visual .textBox .title {font-size: 10vw;}
+.visual .textBox .subTitle {font-size: 1.5vw; margin-bottom: 40px}
+.visual .aniBox {width: 22%; margin-right: 8%; margin-top: 10%; position: relative}
+
+/* visual 애니 */
+/* 스크립트 0번 작성 - visual .textBox 에  active 클래스 붙는지 확인 */
+.visual .textBox.active span {margin:0; opacity: 1}
+.visual .aniBox img {width: 100%; animation-name: spin; animation-duration: 30s; animation-iteration-count: infinite; animation-timing-function: linear;}
+@keyframes spin {0% {transform: rotate(0deg)} 100% {transform: rotate(360deg)}}
+.visual .aniBox .textBox {font-size: 2vw; position: absolute; width: 100%; left: -33%; top: 33%; text-align: right; line-height: 1.2}
+
+/* project */
+/* 스크립트 1번 작성 - 스와이퍼가 잘되는지 확인 후 css 작성 */
+.project .mySwiper {padding: 100px 0; position: relative}
+.project .swiper-slide {position: relative;}
+.project .swiper-slide .imgBox { clip-path: inset(18% 18% 18% 18% round 0%); transition: clip-path 0.6s, margin-top 0.6s;}
+.project .swiper-slide .imgBox img {width: 100%;}
+.project .swiper-slide:nth-child(3n) {margin-top: -50px} /* 지그재그로 나열된 느낌 */
+.project .swiper-slide .textBox {position: absolute;z-index: 2; left: -25%; bottom: -10%; opacity: 0; transition: opacity 0.4s, left 0.4s; transition-delay: 0.2s}
+.project .swiper-slide .textBox span {display: block; line-height: 1.2}
+.project .swiper-slide .textBox .title {font-size: 5vw;color: #fff}
+.project .swiper-slide .textBox .text {font-size: 1.3vw; color: #d1ed5d}
+
+/* swiper-slide-active */
+.project .swiper-slide.swiper-slide-active .imgBox{clip-path: inset(0% 0% 0% 0% round 0%); margin-top: 0}
+.project .swiper-slide.swiper-slide-active .textBox {opacity: 1; left: -30%;}
+
+/* swiper-pagination */
+.project .swiper-pagination-fraction {position: absolute; bottom: 10%; width: auto; left: 74%; color: transparent} /* '/' 슬래시 기호 없애기 위해 컬러 투명지정 */
+.project .swiper-pagination-fraction:after {content: ''; position: absolute; width: 60%; height: 1px; background: #d1ed5d; left: 50%; top: 50%; transform: translate(-50%,-50%)}
+.project .swiper-pagination-current {margin-right:  120px; color: #d1ed5d}
+.project .swiper-pagination-total { color: #fff}
+
+/* 스와이퍼 완성후 스크립트 2번 작성 - 배경컬러가 data-color에 맞게 변경 되는지 확인 */
+
+/* 스와이퍼 3번 작성 - .project 에  active 클래스 붙는지 확인 후 css 작성  */
+.project .nav {position: fixed; z-index: 100; top: 50%; left: 3%; transform: translateY(-50%); opacity: 0; width: 0; overflow: hidden; transition: opacity 0.6s}
+.project .nav li {margin: 25px 0}
+.project .nav li a {display: block; color: #fff; font-size: 12px; letter-spacing: 2px; position: relative;padding-left: 30px;}
+.project .nav li a:before {content: ''; width: 4px; height: 4px; background: #fff; position: absolute; left: 9px; top: 50%;transform: translateY(-50%); border-radius: 100%}
+.project .nav li a:after {content: ''; width: 22px; height: 22px; background: none; position: absolute; left: 0px; top: 50%;transform: translateY(-50%); border-radius: 100%; border: 1px solid #d1ed5d; box-sizing: border-box; opacity: 0}
+.project.active .nav {opacity: 1; width: auto;}
+.project .nav li a.active {color: #d1ed5d}
+.project .nav li a.active:before {background: #d1ed5d;}
+.project .nav li a.active:after {opacity: 1}
+
+
+
